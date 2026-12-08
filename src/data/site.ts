@@ -6,7 +6,7 @@ export const site = {
   name: "Kuna",
   role: "AI Full-Stack Developer",
   domain: "kuna94.site",
-  url: "https://kuna94.site",
+  url: "https://www.kuna94.site",
   email: "fiftykversion94@gmail.com",
   phone: "+1 (205) 615-6540",
   phoneHref: "tel:+12056156540",
