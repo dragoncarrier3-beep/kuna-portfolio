@@ -65,7 +65,7 @@ export default function AiFeatures() {
 
 const K = ({ img, children }: { img?: string; children: React.ReactNode }) => (
   <span className="flex items-center gap-[7px] font-mono text-[10px] tracking-[0.08em] text-[#a5a5a5]">
-    {img && <img src={img} alt="" className="size-5 rounded-full object-cover" />}{children}
+    {img && <img loading="lazy" src={img} alt="" className="size-5 rounded-full object-cover" />}{children}
   </span>
 );
 
@@ -79,20 +79,20 @@ function Preview({ i }: { i: number }) {
     case 1: return (<>
       <K>COMPATIBILITY</K>
       <div className="flex items-center gap-2.5">
-        <img src={`${A}/zefy/ava-emma.webp`} alt="" className="size-[46px] rounded-full border-2 border-white object-cover" />
+        <img loading="lazy" src={`${A}/zefy/ava-emma.webp`} alt="" className="size-[46px] rounded-full border-2 border-white object-cover" />
         <div className="relative size-[84px]">
           <svg viewBox="0 0 80 80" className="size-full -rotate-90"><circle cx="40" cy="40" r="34" fill="none" stroke="#333" strokeWidth="6" />
             <circle cx="40" cy="40" r="34" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeDasharray="213.6" strokeDashoffset="213.6" className="animate-arc" /></svg>
           <b className="absolute inset-0 grid place-items-center font-head text-xl">92%</b>
         </div>
-        <img src={`${A}/zefy/ava-hugo.webp`} alt="" className="size-[46px] rounded-full border-2 border-white object-cover" />
+        <img loading="lazy" src={`${A}/zefy/ava-hugo.webp`} alt="" className="size-[46px] rounded-full border-2 border-white object-cover" />
       </div>
       <small className="text-xs text-[#bdbdbd]">Emma &amp; Hugo · shared: travel · music · intent</small>
     </>);
     case 2: return (<>
       <K>LIVENESS CHECK</K>
       <div className="relative size-[76px] overflow-hidden rounded-full border-2 border-dashed border-white">
-        <img src={`${A}/kismat/ava-australian.webp`} alt="" className="size-full rounded-full object-cover" />
+        <img loading="lazy" src={`${A}/kismat/ava-australian.webp`} alt="" className="size-full rounded-full object-cover" />
         <span className="absolute inset-x-1.5 h-0.5 animate-scan bg-white shadow-[0_0_10px_#fff]" />
       </div>
       <small className="text-xs text-[#bdbdbd]">Turn head ← → · Blink · Score 0.98</small>
@@ -100,7 +100,7 @@ function Preview({ i }: { i: number }) {
     case 3: return (<>
       <K>PHOTO MODERATION</K>
       <div className="relative grid h-[90px] place-items-center overflow-hidden rounded-xl">
-        <img src={`${A}/zefy/ava-lena.webp`} alt="" className="absolute -inset-2.5 size-[calc(100%+20px)] object-cover blur-[9px]" />
+        <img loading="lazy" src={`${A}/zefy/ava-lena.webp`} alt="" className="absolute -inset-2.5 size-[calc(100%+20px)] object-cover blur-[9px]" />
         <span className="relative rounded-full bg-white px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-ink">BLOCKED</span>
       </div>
       <small className="text-xs text-[#bdbdbd]">AI-generated face detected</small>

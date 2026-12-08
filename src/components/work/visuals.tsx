@@ -86,7 +86,7 @@ export function WdVisual() {
               <i className="size-[5px] animate-blink rounded-full bg-[#ff5a6e]" />{v}
             </span>
             <span className="absolute inset-x-1.5 bottom-1.5 z-[1] flex items-center gap-[5px] overflow-hidden font-head text-[10.5px] leading-tight font-semibold whitespace-nowrap text-white">
-              <img src={`${A}/wd/${h}.webp`} alt="" className="size-[18px] shrink-0 rounded-full border border-white object-cover" />{n}
+              <img src={`${A}/wd/${h}.webp`} alt="" loading="lazy" className="size-[18px] shrink-0 rounded-full border border-white object-cover" />{n}
             </span>
           </span>
         ))}

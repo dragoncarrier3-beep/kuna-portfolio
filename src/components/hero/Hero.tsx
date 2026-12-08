@@ -13,18 +13,9 @@ import PhoneStage from "./PhoneStage";
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
 
+  // The entrance animation is pure CSS (intro-* classes) so it never waits for JavaScript.
   useGSAP(() => {
-    if (prefersReducedMotion()) {
-      gsap.set(".hero-in", { autoAlpha: 1 });
-      return;
-    }
-    const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-    tl.set(".hero-in", { autoAlpha: 1 })
-      .from(".hero-line", { yPercent: 118, duration: 1, stagger: 0.07 }, 0)
-      .from(".hero-fade", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.05 }, 0.15)
-      .from(".hero-phone", { y: 120, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.05)
-      .from(".hero-chip", { scale: 0.6, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: "back.out(1.7)" }, 0.5)
-      .from(".hero-stat", { y: 20, autoAlpha: 0, duration: 0.7, stagger: 0.05 }, 0.35);
+    if (prefersReducedMotion()) return;
 
     // count-up numbers
     const counters = gsap.utils.toArray<HTMLElement>("[data-count-to]").map((el) => {
@@ -37,7 +28,7 @@ export default function Hero() {
     gsap.to(".hero-copy", { y: -50, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero-stage", { y: -90, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
 
-    const off = onReady(() => { tl.play(); counters.forEach((c) => c.delay(0.4).play()); });
+    const off = onReady(() => { counters.forEach((c) => c.delay(0.3).play()); });
     return () => off();
   }, { scope: root });
 
@@ -48,34 +39,34 @@ export default function Hero() {
 
       <div className="wrap relative z-[1] grid items-center gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-6 xl:grid-cols-[1.12fr_1fr] xl:gap-10">
         <div className="hero-copy">
-          <span className="hero-in hero-fade inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-white px-4 py-2 font-mono text-[11px] leading-none tracking-[0.06em]">
+          <span className="intro-fade inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-white px-4 py-2 font-mono text-[11px] leading-none tracking-[0.06em]">
             <i className="ping-ring size-[7px] rounded-full bg-ink text-ink" />
             AVAILABLE FOR NEW PROJECTS
           </span>
 
           <h1 aria-label={`I build ${rotatingWords[0]} apps people open every day.`}
-            className="hero-in my-7 text-[clamp(32px,10vw,52px)] leading-[0.98] font-medium tracking-[-0.045em] sm:my-7 lg:text-[clamp(44px,5.4vw,66px)]">
+            className="my-7 text-[clamp(32px,10vw,52px)] leading-[0.98] font-medium tracking-[-0.045em] sm:my-7 lg:text-[clamp(44px,5.4vw,66px)]">
             <span aria-hidden="true" className="block overflow-hidden pt-[0.04em] pb-[0.12em] -mb-[0.12em]">
-              <span className="hero-line relative block whitespace-nowrap">I build <Rotator words={rotatingWords} /></span>
+              <span className="intro-rise relative block whitespace-nowrap">I build <Rotator words={rotatingWords} /></span>
             </span>
             <span aria-hidden="true" className="block overflow-hidden pt-[0.04em] pb-[0.12em] -mb-[0.12em]">
-              <span className="hero-line block whitespace-nowrap">apps people open</span>
+              <span className="intro-rise block whitespace-nowrap [--d:70ms]">apps people open</span>
             </span>
             <span aria-hidden="true" className="block overflow-hidden pt-[0.04em] pb-[0.12em] -mb-[0.12em]">
-              <span className="hero-line block whitespace-nowrap">every day.</span>
+              <span className="intro-rise block whitespace-nowrap [--d:140ms]">every day.</span>
             </span>
           </h1>
 
-          <p className="hero-in hero-fade max-w-[46ch] text-[16.5px] text-[#3d3d3d] sm:text-lg lg:max-xl:text-[17px]">
+          <p className="intro-fade max-w-[46ch] [--d:60ms] text-[16.5px] text-[#3d3d3d] sm:text-lg lg:max-xl:text-[17px]">
             AI full-stack developer for <strong className="font-semibold text-ink">dating, live streaming, fitness &amp; wellness and betting</strong> apps — from first screen to App Store, with AI for matching, translation, verification and moderation.
           </p>
 
-          <div className="hero-in hero-fade mt-8 mb-6 flex flex-wrap gap-3">
+          <div className="intro-fade mt-8 mb-6 flex flex-wrap gap-3 [--d:120ms]">
             <Button href="#work" icon="arrowDown" magnetic>See my work</Button>
             <Button href="#contact" variant="line" magnetic>Start a project</Button>
           </div>
 
-          <ul className="hero-in hero-fade flex flex-col gap-2 text-[13.5px] text-[#3d3d3d] sm:flex-row sm:flex-wrap sm:gap-x-[22px]">
+          <ul className="intro-fade [--d:180ms] flex flex-col gap-2 text-[13.5px] text-[#3d3d3d] sm:flex-row sm:flex-wrap sm:gap-x-[22px]">
             {heroChecks.map((c) => (
               <li key={c} className="flex items-center gap-[7px]"><Icon name="check" className="size-3.5" />{c}</li>
             ))}
@@ -83,7 +74,7 @@ export default function Hero() {
         </div>
 
         {/* phones: scale down instead of reflowing */}
-        <div className="hero-stage hero-in relative mx-auto w-[620px] max-w-none [zoom:.54] xs:[zoom:.64] sm:[zoom:.92] md:[zoom:1] lg:w-full lg:[zoom:.76] xl:[zoom:1]">
+        <div className="hero-stage relative mx-auto w-[620px] max-w-none [zoom:.54] xs:[zoom:.64] sm:[zoom:.92] md:[zoom:1] lg:w-full lg:[zoom:.76] xl:[zoom:1]">
           <PhoneStage />
         </div>
       </div>
@@ -91,7 +82,7 @@ export default function Hero() {
       <div className="wrap relative z-[1]">
         <dl className="mt-14 grid grid-cols-2 border-y-[1.5px] border-ink bg-white md:grid-cols-4">
           {stats.map((s, i) => (
-            <div key={s.label} className={cx("hero-in hero-stat py-6", i % 2 === 1 && "border-l border-line pl-6", i >= 2 && "border-t border-line md:border-t-0", i === 2 && "md:border-l md:pl-6")}>
+            <div key={s.label} style={{ ["--d" as string]: `${0.2 + i * 0.05}s` }} className={cx("intro-fade py-6", i % 2 === 1 && "border-l border-line pl-6", i >= 2 && "border-t border-line md:border-t-0", i === 2 && "md:border-l md:pl-6")}>
               <dt className="font-head text-[44px] leading-none tracking-[-0.03em] tabular-nums">
                 <span data-count-to={s.value}>{s.value}</span>{s.suffix}
               </dt>
@@ -100,13 +91,13 @@ export default function Hero() {
           ))}
         </dl>
 
-        <div className="hero-in hero-fade flex flex-wrap items-center gap-2.5 pt-[22px]">
+        <div className="intro-fade flex flex-wrap items-center gap-2.5 pt-[22px] [--d:.45s]">
           <span className="eyebrow mr-1.5 text-mute">Live products</span>
           {liveProducts.map((p) => {
             const inner = (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.icon} alt="" className={cx("size-[34px] shrink-0 rounded-[10px]", p.contain ? "border border-line bg-white object-contain" : "object-cover")} />
+                <img src={p.icon} alt="" decoding="async" className={cx("size-[34px] shrink-0 rounded-[10px]", p.contain ? "border border-line bg-white object-contain" : "object-cover")} />
                 <span>
                   <b className="block font-head text-[13px] leading-tight font-semibold">{p.name}</b>
                   <small className="hidden text-[11px] leading-tight text-mute sm:block">{p.note}</small>

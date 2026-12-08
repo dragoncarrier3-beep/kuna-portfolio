@@ -133,14 +133,43 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* initial states for the hero intro — revealed by GSAP (autoAlpha) */
-html.js .hero-in { visibility: hidden; }
-html.no-motion .hero-in { visibility: visible !important; }
+/* =========================================================
+   Intro — pure CSS, starts at first paint (never waits for JavaScript)
+   --intro = when the hero starts animating: after the loader on a first visit,
+   almost immediately on return visits.
+   ========================================================= */
+:root { --intro: 1.1s; }
+html.seen { --intro: 0.05s; }
 
-/* loader: skipped on return visits, hard failsafe after 6s */
-.loader { animation: loader-failsafe 0.01s 6s forwards; }
+@property --pct { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes loader-out { to { translate: 0 -100%; visibility: hidden; } }
+@keyframes loader-fade { to { opacity: 0; translate: 0 -16px; } }
+@keyframes loader-bar { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes loader-pct { from { --pct: 0; } to { --pct: 100; } }
+@keyframes pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+@keyframes rise { from { translate: 0 115%; } to { translate: 0 0; } }
+@keyframes fade-up { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phone-in { from { opacity: 0; translate: 0 110px; } to { opacity: 1; translate: 0 0; } }
+
+.loader { animation: loader-out 0.75s var(--ease-swift) 1s forwards; }
+.loader.is-skip { animation-delay: 0s; animation-duration: 0.5s; }
+.loader-inner { animation: loader-fade 0.3s ease-in 0.92s forwards; }
+.loader.is-skip .loader-inner { animation-delay: 0s; }
+.loader-icon { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.05s + var(--i) * 70ms); }
+.loader-bar { transform-origin: left; animation: loader-bar 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+.loader-pct { counter-reset: pct var(--pct); animation: loader-pct 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+.loader-pct::before { content: counter(pct); }
 html.seen .loader, html.no-motion .loader { display: none; }
-@keyframes loader-failsafe { to { visibility: hidden; opacity: 0; } }
+
+.intro-rise  { animation: rise 1s var(--ease-out-expo) both;      animation-delay: calc(var(--intro) + var(--d, 0s)); }
+.intro-fade  { animation: fade-up 0.8s var(--ease-out-expo) both; animation-delay: calc(var(--intro) + 0.15s + var(--d, 0s)); }
+.intro-in    { animation: fade-in 0.8s ease both;                 animation-delay: calc(var(--intro) + 0.6s + var(--d, 0s)); }
+.intro-phone { animation: phone-in 1.1s var(--ease-out-expo) both; animation-delay: calc(var(--intro) + var(--d, 0s)); }
+.intro-chip  {
+  animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both calc(var(--intro) + 0.5s + var(--d, 0s)),
+             float 6s ease-in-out infinite var(--fd, 0s);
+}
 
 /* custom cursor */
 .has-cursor, .has-cursor * { cursor: none !important; }

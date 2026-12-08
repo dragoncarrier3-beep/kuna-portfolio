@@ -87,7 +87,7 @@ export default function PhoneStage() {
       const [av, txt] = FEED[k++ % FEED.length];
       const item = document.createElement("div");
       item.className = feedItem;
-      item.innerHTML = `<img src="${A}/wd/${av}.webp" alt="" class="size-4 rounded-full object-cover">`;
+      item.innerHTML = `<img loading="lazy" src="${A}/wd/${av}.webp" alt="" class="size-4 rounded-full object-cover">`;
       item.appendChild(document.createTextNode(txt));
       feed.appendChild(item);
       gsap.from(item, { y: 24, autoAlpha: 0, duration: 0.5, ease: "back.out(1.6)" });
@@ -120,12 +120,12 @@ export default function PhoneStage() {
   return (
     <div ref={root} aria-hidden="true" className="relative h-[580px] [contain:layout_style]">
       {/* Zefy — real app screens */}
-      <div data-depth="18" className="absolute top-[62px] left-0 will-change-transform">
-        <div className={cx(phone, "hero-phone rotate-[-9deg] [animation-delay:-2s]")}>
+      <div data-depth="18" className="intro-phone absolute top-[62px] left-0 will-change-transform [--d:80ms]">
+        <div className={cx(phone, "rotate-[-9deg] [animation-delay:-2s]")}>
           <div className={cx(screen, "bg-white")}>
             {ZEFY_SCREENS.map((s, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={s.src} data-screen data-on={i === 0} src={s.src} alt={s.alt} width={s.w} height={s.h}
+              <img key={s.src} data-screen data-on={i === 0} src={s.src} alt={s.alt} width={s.w} height={s.h} {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async"
                 className="absolute inset-0 size-full scale-[1.04] object-cover object-top opacity-0 transition-[opacity,transform] duration-[900ms,3400ms] data-[on=true]:scale-100 data-[on=true]:opacity-100" />
             ))}
           </div>
@@ -133,20 +133,20 @@ export default function PhoneStage() {
       </div>
 
       {/* WD Live — voice room built from the app's assets */}
-      <div data-depth="18" className="absolute top-14 right-0 will-change-transform">
-        <div className={cx(phone, "hero-phone rotate-[9deg] bg-ink [animation-delay:-4.5s] before:bg-black")}>
+      <div data-depth="18" className="intro-phone absolute top-14 right-0 will-change-transform [--d:160ms]">
+        <div className={cx(phone, "rotate-[9deg] bg-ink [animation-delay:-4.5s] before:bg-black")}>
           <div className={cx(screen, "bg-[#3a0d18] text-white")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${A}/wd/room-bg.webp`} alt="" className="absolute inset-0 size-full object-cover" />
+            <img fetchPriority="low" decoding="async" src={`${A}/wd/room-bg.webp`} alt="" className="absolute inset-0 size-full object-cover" />
             <div className="relative flex items-center gap-2 px-3 pt-[42px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${A}/wd/a3.webp`} alt="" className="size-8 rounded-full border-[1.5px] border-gold object-cover" />
+              <img fetchPriority="low" decoding="async" src={`${A}/wd/a3.webp`} alt="" className="size-8 rounded-full border-[1.5px] border-gold object-cover" />
               <div>
                 <b className="block font-head text-[13px] leading-tight">Late Night Talk</b>
                 <small className="flex items-center gap-1.5 text-[9.5px] text-[#f0d9df]"><span className="size-1.5 animate-blink rounded-full bg-white" />128 listening</small>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${A}/wd/icon.webp`} alt="WD Live" className="ml-auto size-7 rounded-lg" />
+              <img fetchPriority="low" decoding="async" src={`${A}/wd/icon.webp`} alt="WD Live" className="ml-auto size-7 rounded-lg" />
             </div>
             <div className="relative grid grid-cols-4 gap-x-1.5 gap-y-2.5 px-2.5 pt-4 pb-2">
               {SEATS.map((s, i) => (
@@ -154,7 +154,7 @@ export default function PhoneStage() {
                   style={s.talk !== undefined ? ({ "--talk": "#f0c66b", "--talk-delay": `${s.talk}s` } as React.CSSProperties) : undefined}>
                   {s.a ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`${A}/wd/${s.a}.webp`} alt="" className="size-[42px] rounded-full border-2 border-gold/85 object-cover" />
+                    <img fetchPriority="low" decoding="async" src={`${A}/wd/${s.a}.webp`} alt="" className="size-[42px] rounded-full border-2 border-gold/85 object-cover" />
                   ) : (
                     <i className="block size-[42px] rounded-full border-[1.5px] border-dashed border-white/40 bg-white/8" />
                   )}
@@ -174,31 +174,31 @@ export default function PhoneStage() {
               {FEED.slice(1, 3).map(([a, t]) => (
                 <div key={t} className={feedItem}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${A}/wd/${a}.webp`} alt="" className="size-4 rounded-full object-cover" />{t}
+                  <img fetchPriority="low" decoding="async" src={`${A}/wd/${a}.webp`} alt="" className="size-4 rounded-full object-cover" />{t}
                 </div>
               ))}
             </div>
             <div data-gift className="absolute right-[22px] bottom-[70px] z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1.5 font-mono text-[11px] font-semibold text-ink opacity-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${A}/wd/coin.webp`} alt="" className="size-3.5" />×3
+              <img fetchPriority="low" decoding="async" src={`${A}/wd/coin.webp`} alt="" className="size-3.5" />×3
             </div>
             <div className="relative mt-auto flex items-center gap-2 px-3 pb-3.5">
               <span className="flex h-8 flex-1 items-center rounded-full bg-white/14 px-3 text-[10px] text-[#f0d9df]">Say something…</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${A}/wd/coin.webp`} alt="" className="size-8" />
+              <img fetchPriority="low" decoding="async" src={`${A}/wd/coin.webp`} alt="" className="size-8" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Chat — real Zefy profile + live translation */}
-      <div data-depth="30" className="absolute top-1.5 left-1/2 z-[3] -ml-[127px] will-change-transform">
-        <div className={cx(phone, "hero-phone")}>
+      <div data-depth="30" className="intro-phone absolute top-1.5 left-1/2 z-[3] -ml-[127px] will-change-transform">
+        <div className={phone}>
           <div className={cx(screen, "px-[15px] pt-[38px] pb-[15px]")}>
             <div className="flex items-center gap-2.5 border-b border-line pb-3">
               <span className="relative size-9 shrink-0 rounded-full bg-[#ddd] after:absolute after:-right-px after:-bottom-px after:size-2.5 after:rounded-full after:border-2 after:border-white after:bg-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${A}/zefy/ava-miguel.webp`} alt="" className="size-full rounded-full object-cover" />
+                <img fetchPriority="low" decoding="async" src={`${A}/zefy/ava-miguel.webp`} alt="" className="size-full rounded-full object-cover" />
               </span>
               <div>
                 <b className="block font-head text-sm font-semibold">Miguel</b>
@@ -229,30 +229,30 @@ export default function PhoneStage() {
       </div>
 
       {/* Glass chips with real faces */}
-      <Chip depth={44} className="top-6 -left-[18px] [animation-delay:-1s]" title="Selfie verified" sub="Kismat · liveness 0.98">
+      <Chip depth={44} className="top-6 -left-[18px] [--d:0s] [--fd:-1s]" title="Selfie verified" sub="Kismat · liveness 0.98">
         <span className="relative size-[34px] shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${A}/kismat/ava-asian.webp`} alt="" className="size-full rounded-full border-[1.5px] border-white object-cover" />
+          <img fetchPriority="low" decoding="async" src={`${A}/kismat/ava-asian.webp`} alt="" className="size-full rounded-full border-[1.5px] border-white object-cover" />
           <i className="absolute -right-[3px] -bottom-[3px] grid size-4 place-items-center rounded-full border-[1.5px] border-white bg-ink text-white"><Icon name="check" className="size-[9px]" strokeWidth={3} /></i>
         </span>
       </Chip>
-      <Chip depth={52} className="bottom-24 left-1 [animation-delay:-3s]" title="It’s a match" sub="Emma & Hugo · 92%">
+      <Chip depth={52} className="bottom-24 left-1 [--d:80ms] [--fd:-3s]" title="It’s a match" sub="Emma & Hugo · 92%">
         <span className="flex shrink-0">
           {["emma", "hugo"].map((n, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} src={`${A}/zefy/ava-${n}.webp`} alt="" className={cx("size-8 rounded-full border-2 border-white object-cover", i && "-ml-[11px]")} />
+            <img key={n} fetchPriority="low" decoding="async" src={`${A}/zefy/ava-${n}.webp`} alt="" className={cx("size-8 rounded-full border-2 border-white object-cover", i && "-ml-[11px]")} />
           ))}
         </span>
       </Chip>
-      <Chip depth={40} className="top-3 -right-3.5 [animation-delay:-2s]" title="PT → EN" sub="Translated in real time">
+      <Chip depth={40} className="top-3 -right-3.5 [--d:160ms] [--fd:-2s]" title="PT → EN" sub="Translated in real time">
         <span className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white/70"><Icon name="globe" className="size-3.5" /></span>
       </Chip>
-      <Chip depth={58} className="-right-1.5 bottom-[120px] [animation-delay:-4s]" title="Rocket ×3" sub="+3,000 coins">
+      <Chip depth={58} className="-right-1.5 bottom-[120px] [--d:240ms] [--fd:-4s]" title="Rocket ×3" sub="+3,000 coins">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${A}/wd/coin.webp`} alt="" className="size-8 shrink-0" />
+        <img fetchPriority="low" decoding="async" src={`${A}/wd/coin.webp`} alt="" className="size-8 shrink-0" />
       </Chip>
 
-      <span className="hero-in absolute bottom-5 left-1/2 z-[6] -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-[11px] font-mono text-[11.5px] leading-none text-white">
+      <span className="intro-in absolute bottom-5 left-1/2 z-[6] -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-[11px] font-mono text-[11.5px] leading-none text-white">
         Zefy · Kismat · WD Live — real screens from my apps
       </span>
     </div>
@@ -264,7 +264,7 @@ const feedItem = "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[
 
 function Chip({ depth, className, title, sub, children }: { depth: number; className: string; title: string; sub: string; children: React.ReactNode }) {
   return (
-    <div data-depth={depth} className={cx("glass hero-chip absolute z-[5] flex animate-float items-center gap-2.5 whitespace-nowrap rounded-[18px] py-[9px] pr-3.5 pl-[9px] [animation-duration:6s]", className)}>
+    <div data-depth={depth} className={cx("glass intro-chip absolute z-[5] flex items-center gap-2.5 whitespace-nowrap rounded-[18px] py-[9px] pr-3.5 pl-[9px]", className)}>
       {children}
       <span>
         <b className="block font-head text-[13px] leading-tight font-semibold">{title}</b>
